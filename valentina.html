@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para a minha Valentina 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #yesBtn {
+      background: #ff2d55;
+      color: white;
+    }
+
+    #noBtn {
+      background: #333;
+      color: white;
+      position: relative;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff2d55;
+      display: none;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 3s linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>💘 Olá, meu amor!</h1>
+    <p>Tenho uma pergunta MUITO séria...</p>
+    <h1>Queres ser a minha valentina? 🥹</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">SIM 😍</button>
+      <button id="noBtn">NÃO 🙄</button>
+    </div>
+
+    <div class="result" id="result">
+      AAAAAA 😭💖 Sabia!! Agora és oficialmente a minha Valentina 🥰🌹
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+    const hearts = document.getElementById("hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "-20px";
+      heart.style.fontSize = (16 + Math.random() * 25) + "px";
+
+      hearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 80);
+      }
+      yesBtn.textContent = "EU SABIA 😘";
+    });
+
+    // Botão NÃO foge 😂
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 180 - 90;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // Se ela conseguir clicar no NÃO (quase impossível)
+    noBtn.addEventListener("click", () => {
+      alert("EI! Isso não vale 😭 tenta outra vez 😘");
+    });
+  </script>
+</body>
+</html>
